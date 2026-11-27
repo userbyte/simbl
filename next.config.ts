@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
   publicRuntimeConfig: {
     version: json.version,
   },
+  async headers() {
+    return [
+      {
+        // matching all API routes
+        source: "/api/:path*",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" }, // probably should secure this more lol
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
